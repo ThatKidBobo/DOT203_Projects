@@ -7,7 +7,7 @@ public class FireDualCommand : ICommand
     private readonly SpriteRenderer _spriteRenderer;
     private readonly Sprite _normalSprite;
     private readonly Sprite _atesSprite;
-    private readonly GameObject _mermiPrefab;
+    private readonly MermiPrototype _mermiPrototipi;
     private readonly Transform _solNamlu;
     private readonly Transform _sagNamlu;
     private readonly float _atesDurumuSuresi;
@@ -17,7 +17,7 @@ public class FireDualCommand : ICommand
         SpriteRenderer spriteRenderer,
         Sprite normalSprite,
         Sprite atesSprite,
-        GameObject mermiPrefab,
+        MermiPrototype mermiPrototipi,
         Transform solNamlu,
         Transform sagNamlu,
         float atesDurumuSuresi)
@@ -26,7 +26,7 @@ public class FireDualCommand : ICommand
         _spriteRenderer = spriteRenderer;
         _normalSprite = normalSprite;
         _atesSprite = atesSprite;
-        _mermiPrefab = mermiPrefab;
+        _mermiPrototipi = mermiPrototipi;
         _solNamlu = solNamlu;
         _sagNamlu = sagNamlu;
         _atesDurumuSuresi = atesDurumuSuresi;
@@ -34,14 +34,12 @@ public class FireDualCommand : ICommand
 
     public void Execute()
     {
-        // 1. Sað ve sol namlulardan 2 adet mermi oluþtur
-        if (_mermiPrefab != null && _solNamlu != null && _sagNamlu != null)
+        if (_mermiPrototipi != null && _solNamlu != null && _sagNamlu != null)
         {
-            Object.Instantiate(_mermiPrefab, _solNamlu.position, Quaternion.identity);
-            Object.Instantiate(_mermiPrefab, _sagNamlu.position, Quaternion.identity);
+            _mermiPrototipi.Clone(_solNamlu.position, Quaternion.identity);
+            _mermiPrototipi.Clone(_sagNamlu.position, Quaternion.identity);
         }
 
-        // 2. Oyuncuyu ateþ durumuna geçir ve kýsa süre sonra normal duruma döndür
         if (_spriteRenderer != null && _atesSprite != null)
         {
             _coroutineRunner.StopAllCoroutines();

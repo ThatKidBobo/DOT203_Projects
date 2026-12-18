@@ -364,6 +364,58 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &953772173
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 953772174}
+  - component: {fileID: 953772175}
+  m_Layer: 0
+  m_Name: DusmanSpawner
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &953772174
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 953772173}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &953772175
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 953772173}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a027df2427e2985408a3a6dcd67d2443, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::DusmanSpawner
+  dusmanPrototipleri:
+  - {fileID: 5174120363647402731, guid: 4154df6bd1a4df0458bc487959dd2728, type: 3}
+  - {fileID: 6768542053243734221, guid: 2c8ab48698ca37e4390504ed75d63b7c, type: 3}
+  - {fileID: 2983196566547707908, guid: 6f5818e74409917458f5f8d857af100a, type: 3}
+  minSpawnSuresi: 2
+  maxSpawnSuresi: 5
+  kenarBoslugu: 0.6
+  ekranUstPayi: 0.5
 --- !u!1 &1154908434
 GameObject:
   m_ObjectHideFlags: 0
@@ -461,10 +513,12 @@ MonoBehaviour:
   kenarBoslugu: 0.5
   oyuncuAtesDurumuSprite: {fileID: -6066142065746528668, guid: 165b6ffdacb629845989f8b7f9f8d04e, type: 3}
   atesDurumuSuresi: 0.15
-  mermiPrefab: {fileID: 1894221055942140534, guid: 1c2c0847c8a76334c98b90e1f5b8901a, type: 3}
   solNamlu: {fileID: 1154908435}
   sagNamlu: {fileID: 1547759901}
   atisAraligi: 0.25
+  mermiTip01Prototipi: {fileID: 8273667003187422714, guid: 1c2c0847c8a76334c98b90e1f5b8901a, type: 3}
+  mermiTip02Prototipi: {fileID: 6017176337900389671, guid: 70d2e9bf3184f924885d95d18a60f5e5, type: 3}
+  mermiTip03Prototipi: {fileID: 152258106901519957, guid: c885583653d06f34599f7678ea63392c, type: 3}
 --- !u!114 &2041584968
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -561,3 +615,4 @@ SceneRoots:
   - {fileID: 519420032}
   - {fileID: 619394802}
   - {fileID: 2041584970}
+  - {fileID: 953772174}
